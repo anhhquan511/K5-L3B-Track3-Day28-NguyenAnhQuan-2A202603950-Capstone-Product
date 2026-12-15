@@ -1,11 +1,14 @@
 # Thành viên và phân công · Day 28 Track 3
 
-- Tên nhóm:
-- Mã nhóm (ghi giống hệt trong `TEAM.txt`):
+- Tên nhóm: Cá nhân — Nguyễn Anh Quân (1 thành viên đảm nhiệm đủ 5 vai P1–P5)
+- Mã nhóm (ghi giống hệt trong `TEAM.txt`): `2A202603950`
+- Ghi chú: MSHV đầy đủ `2A202603950` (phần chữ số `202603950`, chữ số cuối `0` → lát cắt cá nhân `spoken_zero` / B1). Bảng dưới tách theo 3 cụm vai do cùng 1 học viên đảm nhiệm để khớp kiểm tra tự động của `run.py` (FROZEN).
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Nguyễn Anh Quân | 202603950 | P1, P3 | `starter/contracts.py`, `starter/attribution.py` (CP1, CP3) |
+| Nguyễn Anh Quân | 202603950 | P2 | `starter/full_chain.py`, `starter/compare.py` (CP2, CP4 so cặp) |
+| Nguyễn Anh Quân | 202603950 | P4, P5 | `product/*.py`, `starter/readiness.py`, `submission/*` (CP0, CP4 sửa lỗi, CP5, CP6) |
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
