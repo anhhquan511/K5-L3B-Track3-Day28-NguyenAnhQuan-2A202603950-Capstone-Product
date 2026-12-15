@@ -36,4 +36,4 @@ python evaluate.py
 ## Video dự phòng
 
 <!-- Link video quay nhịp 2 và nhịp 3 (≤ 6 phút, Drive/YouTube không công khai). Thay link mẫu bên dưới bằng link video đã quay của bạn trước khi nộp LMS. -->
-- Video dự phòng nhịp 2 (`C-004`) và nhịp 3 (`C-012`): https://drive.google.com/file/d/THAY_BANG_LINK_VIDEO_DU_PHONG_CUA_BAN/view
+- Video dự phòng nhịp 2 (`C-004`) và nhịp 3 (`C-012`): https://drive.google.com/file/d/1jqdwrADMZx5lMoW8GlbTi_ZODVDTN_gp/view?usp=drive_link
