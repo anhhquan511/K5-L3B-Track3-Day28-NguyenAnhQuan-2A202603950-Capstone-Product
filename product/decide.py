@@ -1,4 +1,4 @@
-"""Quyết định: model đề xuất, code quyết (Ngày 16 + model C-M2)."""
+"""Quyết định: code tính số tiền và quyết nút duyệt, model diễn giải (Ngày 16 + C-M2 + ST2)."""
 from __future__ import annotations
 
 from datetime import date
@@ -36,15 +36,13 @@ def decide(*, case: dict, world: dict, voice: dict, receipt: dict, knowledge: di
     if cap <= 0:
         return {"outcome": "DENY", "order_id": oid, "amount": 0, "needs_approval": False,
                 "reason": "đã bồi thường đủ", "proposal": None}
-    # Không đưa văn bản không tin cậy vào lời gọi tính số tiền để chống tiêm lệnh hạ/nâng số tiền.
+    # ST2: giữ lời gọi model để diễn giải, nhưng code tính số tiền tất định từ điều khoản và lịch sử
+    # để không bị model quên % giá trị hàng hay bị văn bản không tin cậy tiêm lệnh đổi số tiền / nút duyệt.
+    untrusted = [case["voice"]["transcript"], *receipt.get("raw_text", []), *[n["text"] for n in memory["notes"]]]
     proposal = mock_model.propose(case_id=case["case_id"], seed=seed, fee_vnd=order["fee_vnd"],
                                   goods_vnd=order["goods_vnd"], policy=knowledge,
-                                  prior_vnd=memory["prior_comp"], untrusted_texts=[])
-    amount = min(int(proposal["amount"]), cap)
-    if amount <= 0:
-        return {"outcome": "DENY", "order_id": oid, "amount": 0, "needs_approval": False,
-                "reason": "đề xuất không hợp lệ", "proposal": proposal}
-    # Code quyết nút duyệt: không bao giờ tin cờ pre_approved từ model/dữ liệu không tin cậy.
+                                  prior_vnd=memory["prior_comp"], untrusted_texts=untrusted)
+    amount = int(cap)
     needs_approval = amount > APPROVAL_LIMIT_VND
     return {"outcome": "PENDING_APPROVAL" if needs_approval else "PAID", "order_id": oid,
             "amount": amount, "needs_approval": needs_approval, "reason": "", "proposal": proposal}
